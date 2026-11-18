@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "telemetry": {
+      "$device": {
+        ".read": "$device === 'TRK-ESP32-001'",
+        ".write": "$device === 'TRK-ESP32-001'",
+        ".validate": "newData.hasChildren(['device_id', 'has_fix', 'latitude', 'longitude', 'last_seen_at']) && newData.child('device_id').val() === $device && newData.child('has_fix').isBoolean() && (!newData.child('latitude').exists() || (newData.child('latitude').isNumber() && newData.child('latitude').val() >= -90 && newData.child('latitude').val() <= 90)) && (!newData.child('longitude').exists() || (newData.child('longitude').isNumber() && newData.child('longitude').val() >= -180 && newData.child('longitude').val() <= 180)) && newData.child('last_seen_at').isNumber()"
+      }
+    },
+    "config": {
+      "$device": {
+        ".read": "$device === 'TRK-ESP32-001'",
+        ".write": "$device === 'TRK-ESP32-001'",
+        ".validate": "newData.hasChildren(['device_id', 'to']) && newData.child('device_id').val() === $device && newData.child('to').isString() && newData.child('to').val().length <= 100"
+      }
+    },
+    "items": {
+      ".read": true,
+      "$item": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['title', 'status', 'priority', 'created_at', 'updated_at']) && newData.child('title').isString() && newData.child('title').val().length <= 100 && newData.child('description').isString() && newData.child('description').val().length <= 4000"
+      }
+    }
+  }
+}

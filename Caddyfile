@@ -1,0 +1,31 @@
+{$DOMAIN} {
+	@deviceUpload {
+		method POST
+		path /api/telemetry
+	}
+	handle @deviceUpload {
+		reverse_proxy api:8000
+	}
+
+	@deviceConfigRead {
+		method GET
+		path /api/telemetry/config
+	}
+	handle @deviceConfigRead {
+		reverse_proxy api:8000
+	}
+
+	handle /api/* {
+		basic_auth {
+			{$ADMIN_USER} {$ADMIN_PASSWORD_HASH}
+		}
+		reverse_proxy api:8000
+	}
+
+	handle {
+		basic_auth {
+			{$ADMIN_USER} {$ADMIN_PASSWORD_HASH}
+		}
+		reverse_proxy frontend:3000
+	}
+}

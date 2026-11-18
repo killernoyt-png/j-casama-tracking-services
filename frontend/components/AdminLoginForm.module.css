@@ -1,0 +1,296 @@
+.shell {
+  --login-olive: #2d3b24;
+  --login-ink: #1e2a1b;
+  --login-muted: #85857b;
+  --login-paper: #f7f7f3;
+  --login-line: #e2e4db;
+  --login-coral: #d97870;
+  --login-gold: #dfb86e;
+  display: grid;
+  grid-template-columns: minmax(360px, .88fr) minmax(430px, 1.12fr);
+  min-height: 100vh;
+  color: var(--login-ink);
+  background: var(--login-paper);
+  font-family: Georgia, 'Times New Roman', serif;
+  animation: login-enter .55s ease both;
+}
+
+.aside {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 56px 36px;
+  overflow: hidden;
+  color: #fff;
+  background-color: var(--login-olive);
+  background-image: repeating-linear-gradient(128deg, transparent 0 52px, rgb(255 255 255 / 3%) 53px, transparent 54px 106px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 27px;
+}
+
+.mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgb(223 184 110 / 55%);
+  border-radius: 50%;
+  color: var(--login-gold);
+  font: 700 15px Arial, sans-serif;
+}
+
+.brandAccent { color: var(--login-gold); }
+
+.message {
+  width: min(100%, 430px);
+  margin: 30px auto;
+  animation: login-rise .65s .08s ease both;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #8e9a83;
+  font: 700 10px/1.5 Arial, sans-serif;
+  letter-spacing: 1.6px;
+}
+
+.aside .eyebrow { color: #b5bdad; }
+
+.message h1 {
+  max-width: 400px;
+  margin: 14px 0 16px;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.message > p:last-child {
+  max-width: 330px;
+  margin: 0;
+  color: #c4cbbd;
+  font: 14px/1.8 Arial, sans-serif;
+}
+
+.asideFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aab39f;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 1.3px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--login-gold);
+  box-shadow: 0 0 0 4px rgb(223 184 110 / 15%);
+}
+
+.main {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 56px 48px 88px;
+}
+
+.formWrap {
+  width: min(100%, 420px);
+  animation: login-rise .55s .12s ease both;
+}
+
+.formWrap h2 {
+  margin: 12px 0 9px;
+  color: var(--login-ink);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.intro {
+  margin: 0;
+  color: var(--login-muted);
+  font: 13px/1.6 Arial, sans-serif;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.form label {
+  color: #62685d;
+  font: 700 11px Arial, sans-serif;
+}
+
+.form input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--login-ink);
+  padding: 0 14px;
+  font: 14px Arial, sans-serif;
+  box-shadow: none;
+}
+
+.form input::placeholder { color: #858b80; opacity: 1; }
+
+.inputShell {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  margin-bottom: 8px;
+  border: 1px solid #d8dcd2;
+  border-radius: 7px;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.inputShell:focus-within {
+  border-color: #88977e;
+  box-shadow: 0 0 0 3px rgb(45 59 36 / 9%);
+}
+
+.passwordToggle {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #78856f;
+  padding: 0;
+}
+
+.passwordToggle:hover { color: var(--login-coral); }
+.passwordToggle svg { width: 19px; height: 19px; }
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.forgot {
+  justify-self: end;
+  margin-top: -17px;
+  border: 0;
+  background: transparent;
+  color: #78856f;
+  padding: 0;
+  font: 11px Arial, sans-serif;
+}
+
+.forgot:hover { color: var(--login-coral); }
+
+.recovery {
+  display: grid;
+  gap: 6px;
+  margin: -1px 0 5px;
+  border-left: 3px solid var(--login-gold);
+  background: #f4f3ec;
+  color: #62685d;
+  padding: 11px 12px;
+  font: 11px/1.45 Arial, sans-serif;
+}
+
+.recovery strong { color: var(--login-ink); }
+.recovery small { margin-top: 2px; color: #85857b; font-size: 10px; }
+
+.error {
+  margin: 0 0 4px;
+  border-left: 3px solid var(--login-coral);
+  background: #fbefed;
+  color: #934b45;
+  padding: 10px 12px;
+  font: 12px/1.5 Arial, sans-serif;
+}
+
+.submit {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--login-olive);
+  color: #fff;
+  padding: 0 17px;
+  font: 700 12px Arial, sans-serif;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.submit > span:last-child { color: var(--login-gold); font-size: 17px; }
+.submit:hover:not(:disabled) { transform: translateY(-1px); background: #405333; box-shadow: 0 8px 20px rgb(45 59 36 / 12%); }
+.submit:disabled { cursor: wait; opacity: .72; }
+
+.secureNote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 25px;
+  color: #91958a;
+  font: 10px Arial, sans-serif;
+}
+
+.secureNote span { color: var(--login-coral); font-size: 14px; }
+
+.footer {
+  position: absolute;
+  right: 48px;
+  bottom: 27px;
+  color: #a1a398;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.footer span { padding: 0 7px; color: var(--login-coral); }
+
+@keyframes login-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes login-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .aside { min-height: 0; padding: 24px 24px 21px; }
+  .brand { font-size: 23px; }
+  .mark { width: 34px; height: 34px; }
+  .message { margin: 34px 0 27px; }
+  .message h1 { margin: 10px 0 8px; font-size: 31px; }
+  .message > p:last-child { font-size: 12px; }
+  .asideFoot { font-size: 8px; }
+  .main { min-height: auto; padding: 42px 24px 78px; }
+  .formWrap h2 { font-size: 29px; }
+  .footer { right: 24px; bottom: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell, .message, .formWrap { animation: none; }
+  .form input, .submit { transition: none; }
+}

@@ -1,0 +1,110 @@
+# QUICK REFERENCE CARD
+
+## 🚀 START HERE
+
+Double-click one of these files:
+
+```
+startup-wizard.bat       ← RECOMMENDED (menu-driven setup)
+laragon-launcher.bat     ← Quick launcher
+run-all.bat             ← Direct start
+```
+
+---
+
+## 📍 SERVICE URLS
+
+| Service | URL |
+|---------|-----|
+| Dashboard | http://localhost:3000 |
+| FastAPI | http://localhost:8000 |
+| API Docs | http://localhost:8000/docs |
+| Database | localhost:3306 |
+
+---
+
+## ⚡ COMMANDS
+
+```bash
+# First time setup
+startup-wizard.bat
+# Then select [1]
+
+# Start services normally
+run-all.bat
+
+# Start FastAPI only
+python -m uvicorn backend.main:app --reload --port 8000
+
+# Start Dashboard only
+node server.js
+
+# Access MySQL
+mysql -u root -h 127.0.0.1
+```
+
+---
+
+## 📁 IMPORTANT FILES
+
+```
+startup-wizard.bat          Main launcher (USE THIS)
+backend/main.py             FastAPI app
+backend/.env                Configuration
+backend/database/schema_mysql.sql    Database schema
+dashboard.html              HTML interface
+server.js                   Dashboard server
+```
+
+---
+
+## 🔧 REQUIREMENTS
+
+- Python 3.9+ (pip install)
+- Node.js (npm install)
+- Laragon (MySQL included)
+- Windows 10+ (for .bat files)
+
+---
+
+## 💾 SETUP STEPS
+
+1. **Run**: `startup-wizard.bat`
+2. **Select**: [1] FIRST TIME SETUP
+3. **Start**: Laragon → Click "Start All"
+4. **Access**: http://localhost:3000
+
+---
+
+## 🐛 QUICK FIXES
+
+**MySQL not working**
+- Start Laragon → Click "Start All"
+
+**Port already in use**
+- Change port: `--port 8001`
+
+**Virtual host (.local) not working**
+- Add to hosts: `127.0.0.1 tracking-system.local`
+
+---
+
+## 📚 DOCUMENTATION
+
+- [GET_STARTED.md](GET_STARTED.md) - Complete setup guide
+- [LARAGON_INTEGRATION.md](LARAGON_INTEGRATION.md) - Integration details
+- [QUICKSTART.md](QUICKSTART.md) - Quick reference
+
+---
+
+## 📊 DATABASE
+
+- Database: `tracking_system`
+- User: `root`
+- Password: (empty)
+- Host: `127.0.0.1`
+- Port: `3306`
+
+---
+
+**Ready? Double-click `startup-wizard.bat` now!** 🎉

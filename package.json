@@ -1,0 +1,19 @@
+{
+  "name": "tracking-system",
+  "version": "1.0.0",
+  "description": "A complete tracking system dashboard with backend database",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "start:frontend": "npm --prefix frontend run start",
+    "dashboard": "npm --prefix frontend run dev",
+    "setup": "npm --prefix frontend install"
+  },
+  "keywords": ["tracking", "dashboard", "system"],
+  "author": "",
+  "license": "ISC"
+}
