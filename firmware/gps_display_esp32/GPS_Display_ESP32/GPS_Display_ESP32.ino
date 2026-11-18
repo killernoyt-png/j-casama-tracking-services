@@ -147,7 +147,7 @@ const unsigned long GPS_PIN_PROBE_INTERVAL = 1200;
 const char *CELLULAR_APN = TRACKER_CELLULAR_APN;
 const char *CELLULAR_APN_USER = TRACKER_CELLULAR_APN_USER;
 const char *CELLULAR_APN_PASSWORD = TRACKER_CELLULAR_APN_PASSWORD;
-const char *CELLULAR_ROOT_CA_FILE = "gtsr4.pem";
+const char *CELLULAR_ROOT_CA_FILE = "gtsr1.pem";
 
 Adafruit_ST7735 tft(TFT_CS, TFT_DC, TFT_RST);
 HardwareSerial gpsSerial(2);
@@ -165,18 +165,36 @@ const char *SMS_PHONE_NUMBER = "+639704532257";
 const char *API_PATH = "/telemetry/TRK-ESP32-001.json";
 const char *DEVICE_ID = "TRK-ESP32-001";
 const char *CURRENT_PLACE = "Isulan";
-const char GTS_ROOT_R4_PEM[] = R"pem(-----BEGIN CERTIFICATE-----
-MIICCTCCAY6gAwIBAgINAgPlwGjvYxqccpBQUjAKBggqhkjOPQQDAzBHMQswCQYD
-VQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2VzIExMQzEUMBIG
-A1UEAxMLR1RTIFJvb3QgUjQwHhcNMTYwNjIyMDAwMDAwWhcNMzYwNjIyMDAwMDAw
-WjBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2Vz
-IExMQzEUMBIGA1UEAxMLR1RTIFJvb3QgUjQwdjAQBgcqhkjOPQIBBgUrgQQAIgNi
-AATzdHOnaItgrkO4NcWBMHtLSZ37wWHO5t5GvWvVYRg1rkDdc/eJkTBa6zzuhXyi
-QHY7qca4R9gq55KRanPpsXI5nymfopjTX15YhmUPoYRlBtHci8nHc8iMai/lxKvR
-HYqjQjBAMA4GA1UdDwEB/wQEAwIBhjAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQW
-BBSATNbrdP9JNqPV2Py1PsVq8JQdjDAKBggqhkjOPQQDAwNpADBmAjEA6ED/g94D
-9J+uHXqnLrmvT/aDHQ4thQEd0dlq7A/Cr8deVl5c1RxYIigL9zC2L7F8AjEA8GE8
-p/SgguMh1YQdc4acLa/KNJvxn7kjNuK8YAOdgLOaVsjh4rsUecrNIdSUtUlD
+const char GTS_ROOT_R1_PEM[] = R"pem(-----BEGIN CERTIFICATE-----
+MIIFVzCCAz+gAwIBAgINAgPlk28xsBNJiGuiFzANBgkqhkiG9w0BAQwFADBHMQsw
+CQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2VzIExMQzEU
+MBIGA1UEAxMLR1RTIFJvb3QgUjEwHhcNMTYwNjIyMDAwMDAwWhcNMzYwNjIyMDAw
+MDAwWjBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZp
+Y2VzIExMQzEUMBIGA1UEAxMLR1RTIFJvb3QgUjEwggIiMA0GCSqGSIb3DQEBAQUA
+A4ICDwAwggIKAoICAQC2EQKLHuOhd5s73L+UPreVp0A8of2C+X0yBoJx9vaMf/vo
+27xqLpeXo4xL+Sv2sfnOhB2x+cWX3u+58qPpvBKJXqeqUqv4IyfLpLGcY9vXmX7w
+Cl7raKb0xlpHDU0QM+NOsROjyBhsS+z8CZDfnWQpJSMHobTSPS5g4M/SCYe7zUjw
+TcLCeoiKu7rPWRnWr4+wB7CeMfGCwcDfLqZtbBkOtdh+JhpFAz2weaSUKK0Pfybl
+qAj+lug8aJRT7oM6iCsVlgmy4HqMLnXWnOunVmSPlk9orj2XwoSPwLxAwAtcvfaH
+szVsrBhQf4TgTM2S0yDpM7xSma8ytSmzJSq0SPly4cpk9+aCEI3oncKKiPo4Zor8
+Y/kB+Xj9e1x3+naH+uzfsQ55lVe0vSbv1gHR6xYKu44LtcXFilWr06zqkUspzBmk
+MiVOKvFlRNACzqrOSbTqn3yDsEB750Orp2yjj32JgfpMpf/VjsPOS+C12LOORc92
+wO1AK/1TD7Cn1TsNsYqiA94xrcx36m97PtbfkSIS5r762DL8EGMUUXLeXdYWk70p
+aDPvOmbsB4om3xPXV2V4J95eSRQAogB/mqghtqmxlbCluQ0WEdrHbEg8QOB+DVrN
+VjzRlwW5y0vtOUucxD/SVRNuJLDWcfr0wbrM7Rv1/oFB2ACYPTrIrnqYNxgFlQID
+AQABo0IwQDAOBgNVHQ8BAf8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4E
+FgQU5K8rJnEaK0gnhS9SZizv8IkTcT4wDQYJKoZIhvcNAQEMBQADggIBAJ+qQibb
+C5u+/x6Wki4+omVKapi6Ist9wTrYggoGxval3sBOh2Z5ofmmWJyq+bXmYOfg6LEe
+QkEzCzc9zolwFcq1JKjPa7XSQCGYzyI0zzvFIoTgxQ6KfF2I5DUkzps+GlQebtuy
+h6f88/qBVRRiClmpIgUxPoLW7ttXNLwzldMXG+gnoot7TiYaelpkttGsN/H9oPM4
+7HLwEXWdyzRSjeZ2axfG34arJ45JK3VmgRAhpuo+9K4l/3wV3s6MJT/KYnAK9y8J
+ZgfIPxz88NtFMN9iiMG1D53Dn0reWVlHxYciNuaCp+0KueIHoI17eko8cdLiA6Ef
+MgfdG+RCzgwARWGAtQsgWSl4vflVy2PFPEz0tv/bal8xa5meLMFrUKTX5hgUvYU/
+Z6tGn6D/Qqc6f1zLXbBwHSs09dR2CQzreExZBfMzQsNhFRAbd03OIozUhfJFfbdT
+6u9AWpQKXCBfTkBdYiJ23//OYb2MI3jSNwLgjt7RETeJ9r/tSQdirpLsQBqvFAnZ
+0E6yove+7u7Y/9waLd64NnHi/Hm3lCXRSHNboTXns5lndcEZOitHTtNCjv0xyBZm
+2tIMPNuzjsmhDYAPexZ3FL//2wmUspO8IFgV6dtxQ/PeEMMA3KgqlbbC1j+Qa3bb
+bP6MvPJwNQzcmRk13NfIRmPVNnGuV/u3gm3c
 -----END CERTIFICATE-----
 )pem";
 
@@ -239,6 +257,7 @@ volatile bool modemVerboseAtReplies = false;
 volatile int cellularSignalQuality = 99;
 uint32_t modemUartBaudRate = 115200;
 bool cellularTlsReady = false;
+bool cellularSessionInitialized = false;
 
 bool hasCurrentGpsFix() {
   return gps.location.isValid() &&
@@ -585,9 +604,13 @@ bool connectCellularData() {
     Serial.println("Cellular data connect deferred: TinyGSM requires verbose AT replies, but ATV1 is not confirmed");
     return false;
   }
-  if (modem.isGprsConnected()) return true;
+  // The A7670C keeps PDP data active across an ESP32 reset.  TinyGSM must
+  // still rebuild its TCP/TLS services once per ESP32 boot; otherwise the
+  // modem reports data connected but rejects CCHSSLCFG/CCHOPEN.
+  if (cellularSessionInitialized && modem.isGprsConnected()) return true;
   Serial.printf("Connecting to Smart cellular data with APN '%s'...\n", CELLULAR_APN);
   bool connected = modem.gprsConnect(CELLULAR_APN, CELLULAR_APN_USER, CELLULAR_APN_PASSWORD);
+  cellularSessionInitialized = connected;
   if (connected) {
     Serial.println("Cellular data connected");
     cellularPacketNetworkRegistered = true;
@@ -603,12 +626,12 @@ bool connectCellularData() {
 }
 
 bool configureCellularTls() {
-  if (!modem.deleteCertificate("\"gtsr4.pem\"")) {
+  if (!modem.deleteCertificate("\"gtsr1.pem\"")) {
     Serial.println("Existing cellular TLS root certificate was not deleted; attempting install");
   }
-  if (!modem.loadCertificate(CELLULAR_ROOT_CA_FILE, GTS_ROOT_R4_PEM,
-                             sizeof(GTS_ROOT_R4_PEM) - 1)) {
-    Serial.println("Failed to install GTS Root R4 in the A7670C modem");
+  if (!modem.loadCertificate(CELLULAR_ROOT_CA_FILE, GTS_ROOT_R1_PEM,
+                             sizeof(GTS_ROOT_R1_PEM) - 1)) {
+    Serial.println("Failed to install GTS Root R1 in the A7670C modem");
     return false;
   }
   if (!cellularTlsContext.isAttached()) {
@@ -618,7 +641,7 @@ bool configureCellularTls() {
   cellularTlsContext.setSSLAuthMode(SSLAuthMode::CA_VALIDATION);
   cellularTlsContext.setSSLVersion(SSLVersion::TLS1_2);
   cellularTlsContext.setCACertName(CELLULAR_ROOT_CA_FILE);
-  Serial.println("A7670C native TLS is configured with GTS Root R4");
+  Serial.println("A7670C native TLS is configured with GTS Root R1");
   return true;
 }
 
@@ -975,6 +998,7 @@ void networkTask(void *parameter) {
         smsModemConnected = false;
         cellularDataConnected = false;
         cellularTlsReady = false;
+        cellularSessionInitialized = false;
       } else {
         cellularSignalQuality = modem.getSignalQuality();
         const bool wasRegistered = cellularNetworkRegistered;
