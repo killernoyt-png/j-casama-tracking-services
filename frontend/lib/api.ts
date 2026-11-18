@@ -3,6 +3,7 @@
 
 const FIREBASE_DATABASE_URL =
   'https://trucking-system--jcasama-ts-default-rtdb.asia-southeast1.firebasedatabase.app';
+const TRACKER_DEVICE_IDS = ['TRK-ESP32-001'] as const;
 
 export interface TrackingItem {
   id: number;
@@ -177,7 +178,7 @@ export const trackingAPI = {
 
   async healthCheck(): Promise<boolean> {
     try {
-      await request<unknown>('telemetry');
+      await request<unknown>(`telemetry/${TRACKER_DEVICE_IDS[0]}`);
       return true;
     } catch {
       return false;
@@ -185,8 +186,11 @@ export const trackingAPI = {
   },
 
   async getTelemetry(): Promise<TelemetryRecord[]> {
-    const values = await request<Record<string, FirebaseTelemetry> | null>('telemetry');
-    return Object.entries(values ?? {}).map(([deviceId, value]) => normalizeTelemetry(deviceId, value));
+    const values = await Promise.all(TRACKER_DEVICE_IDS.map(async (deviceId) => ({
+      deviceId,
+      value: await request<FirebaseTelemetry | null>(`telemetry/${deviceId}`),
+    })));
+    return values.flatMap(({ deviceId, value }) => value ? [normalizeTelemetry(deviceId, value)] : []);
   },
 
   async setDestination(deviceId: string, destination: string, latitude?: number, longitude?: number): Promise<void> {
